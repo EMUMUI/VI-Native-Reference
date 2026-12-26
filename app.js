@@ -181,6 +181,8 @@ function render() {
     $('#lang').textContent = t('English','简体中文');
     search.placeholder = t('搜索名称、Hash 或关键词','Search names, hashes, keywords');
     const isHome = !location.hash || location.hash === '#home';
+    $('#overview span').textContent = t('首页与说明', 'Home & guide');
+    $('#overview').setAttribute('aria-current', isHome ? 'page' : 'false');
     $('#home').hidden = !isHome;
     $('article').hidden = isHome;
     if (isHome) {
@@ -268,6 +270,10 @@ window.onkeydown = e => {
     e.preventDefault();
     if (innerWidth <= 760) document.body.classList.add('open');
     search.focus();
+};
+$('#overview').onclick = () => {
+    document.body.classList.remove('open');
+    window.scrollTo(0,0);
 };
 window.onhashchange = () => {
     if (location.hash === '#home' || !location.hash) {

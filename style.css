@@ -12,6 +12,8 @@ header{position:sticky;top:0;background:white;height:66px;border-bottom:1px soli
 small,#lang,kbd{border:1px solid var(--line);padding:3px 9px;border-radius:6px}
 small,footer,#hint,#path,#reset,nav{color:var(--muted)}
 aside{position:fixed;inset:66px auto 0 0;width:var(--rail);background:#f8f9fd;border-right:1px solid var(--line);padding:22px 15px 0;display:flex;flex-direction:column}
+#overview{display:flex;align-items:center;gap:10px;padding:10px 11px;margin-bottom:12px;border-radius:8px;font-weight:600;color:#414962}
+#overview:hover,#overview[aria-current=page]{background:#ebe7ff;color:#5432bb;text-decoration:none}
 label{border:1px solid #dbddea;border-radius:8px;padding:9px;background:white;gap:7px;color:var(--muted)}
 label:focus-within{border-color:var(--accent)}
 input{border:0;outline:none;font:14px "Segoe UI",sans-serif;flex:1;min-width:0}
