@@ -5,7 +5,7 @@ Open index.html offline. Press / to search by name, hash or keyword. Use #GET_EN
 
 ## Coverage / 覆盖范围
 
-GTA VI 1.0.2.1 · ViceHook v0.31.0 · 2,037 entries. 81 upstream verified with C++17 and Lua 5.4 examples.
+GTA VI 1.0.2.1 · ViceHook v0.31.0 · 6,774 entries including 4,737 unnamed hashes. 81 upstream verified with C++17 and Lua 5.4 examples.
 1,956 unverified entries show SDK declarations only. The amber marker denotes an unverified name or behavior.
 Use the status selector or search for corroborated (1165), guide (550), inferred-high (32) or inferred-medium (209).
 Lua helpers use [vh.native](https://github.com/0x000NULL/vicehook/blob/v0.31.0/docs/lua-api.md) inside ViceLua or ViceMenu.
@@ -15,7 +15,7 @@ Use a separate test save. Unknown parameter semantics are labeled. Runtime behav
 
 ## Maintenance / 维护
 
-Edit natives.js and pending.js to update the bilingual entries. Use Python 3.10+ and MinGW g++ and Lua 5.4 (luac) to validate against the versioned SDK.
+Edit natives.js, pending.js and unnamed.js to update the bilingual entries. Use Python 3.10+ and MinGW g++ and Lua 5.4 (luac) to validate against the versioned SDK.
 
     python check.py path/to/vicehook/sdk/inc
 
@@ -27,3 +27,16 @@ Edit natives.js and pending.js to update the bilingual entries. Use Python 3.10+
 - Changes include selection by ID, translated descriptions, descriptive aliases and new C++ examples.
   Function IDs, SDK signatures and confidence labels retain their upstream values.
 - Navigation inspired by [FiveM Native Reference](https://docs.fivem.net/natives/).
+## Hash lookup / 用途核验
+
+Search for 0xB271E5BC174BBA1F, b271e5bc174bba1f or _0xB271E5BC174BBA1F.
+Use the hash link [timed weather observation](https://emumui.github.io/VI-Native-Reference/#0xB271E5BC174BBA1F).
+Select “With evidence” to review leads. Gray markers indicate unnamed entries. The 53 conflicting names and two denied entries are excluded.
+
+搜索支持带前缀或裸十六进制 Hash，保留前导零。灰色标记代表未命名。选择“已有线索”查看记录。
+未收录 53 个命名冲突条目和 2 个禁用条目。SDK 命名空间仅供分类。
+
+1. 按 Hash 核对版本与声明，优先查阅公开调用记录。Match the build and declaration, then inspect published usage.
+2. 通过条目中的 GitHub 链接提交来源、对照条件、观察结果与反例。Report sources, controls, observations and counterexamples.
+3. 在独立证据和可重复观察相互印证前保留占位名。Keep the placeholder until repeatable observations corroborate independent evidence.
+4. 避免批量试调用未知函数。Avoid speculative calls. Never attach private saves or account data.

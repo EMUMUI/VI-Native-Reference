@@ -38,3 +38,13 @@ for r in rows:
     assert args.count(',') == len(r['params'])
 subprocess.run(['luac', '-p', '-'], input='\n'.join(r['lua'] for r in rows), text=True, check=True)
 print('1956 unverified declarations and 81 Lua examples checked')
+raw = Path(__file__).with_name('unnamed.js').read_text(encoding='utf8')
+unknown = json.loads(raw.removeprefix('const unnamed = ').strip().removesuffix(';'))
+assert len(unknown) == 4737
+assert len({r['id'] for r in rows + extra + unknown}) == 6774
+for r in unknown:
+    assert re.fullmatch('0x[A-F0-9]{16}', r['id']) and r['name'] == '_' + r['id']
+    assert r['confidence'] == 'unnamed'
+    line = lines[r['line'] - 1]
+    assert r['signature'] in line and '(' + r['id'] + 'ull' in line
+print('4737 unnamed declarations checked, 6774 unique hashes')

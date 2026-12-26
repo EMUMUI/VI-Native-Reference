@@ -62,3 +62,8 @@ nav a[data-state=verified]::before{background:#138269}
 .tabs{display:flex;gap:8px}
 .tabs button{color:#c8d1e6;padding:4px 9px;border-radius:5px}
 .tabs [aria-pressed=true]{color:white;background:#6750ba}
+
+nav a[data-state=unnamed]::before{background:#74829a}
+#status.unknown,#research{background:#eef3fa;color:#354966}
+#research{padding:14px;margin-bottom:16px;border-radius:8px}
+#note{margin:0 0 8px}
