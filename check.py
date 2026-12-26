@@ -21,3 +21,20 @@ src = '#include "natives.h"\n' + '\n'.join(r['code'] for r in rows)
 subprocess.run(['g++', '-std=c++17', '-fsyntax-only', '-I', str(headers), '-x', 'c++', '-'],
                input=src, text=True, check=True)
 print(len(rows), 'examples checked,', sum(len(r['params']) for r in rows), 'parameters')
+pending = Path(__file__).with_name('pending.js').read_text(encoding='utf8')
+extra = json.loads(pending.removeprefix('const pending = ').strip().removesuffix(';'))
+assert len(extra) == 1956
+assert len({r['id'] for r in rows + extra}) == len({r['name'] for r in rows + extra}) == 2037
+for r in extra:
+    assert r['confidence'] in {'corroborated', 'guide', 'inferred-high', 'inferred-medium'}
+    line = lines[r['line'] - 1]
+    assert r['id'] in line and r['signature'] in line
+    assert r['signature'].count(',') + 1 == max(1, len(re.findall(r' p\d+', r['signature'])))
+    assert 'lua' not in r and 'code' not in r
+for r in rows:
+    assert r['confidence'].startswith('verified-') and r['confidence'] != 'verified-deny'
+    fun = r['ns'] + '::' + r['name']
+    args = r['lua'].split('vh.native("' + fun + '"')[1].split(')')[0]
+    assert args.count(',') == len(r['params'])
+subprocess.run(['luac', '-p', '-'], input='\n'.join(r['lua'] for r in rows), text=True, check=True)
+print('1956 unverified declarations and 81 Lua examples checked')

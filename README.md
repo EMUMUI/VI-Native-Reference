@@ -5,14 +5,17 @@ Open index.html offline. Press / to search by name, hash or keyword. Use #GET_EN
 
 ## Coverage / 覆盖范围
 
-GTA VI 1.0.2.1 · ViceHook v0.31.0 · 81 upstream verified entries, excluding verified-deny.
-仅收录上游标记为 verified 的非禁用条目。核验标签描述上游证据，不保证每个参数的含义或示例运行结果。
+GTA VI 1.0.2.1 · ViceHook v0.31.0 · 2,037 entries. 81 upstream verified with C++17 and Lua 5.4 examples.
+1,956 unverified entries show SDK declarations only. The amber marker denotes an unverified name or behavior.
+Use the status selector or search for corroborated (1165), guide (550), inferred-high (32) or inferred-medium (209).
+Lua helpers use [vh.native](https://github.com/0x000NULL/vicehook/blob/v0.31.0/docs/lua-api.md) inside ViceLua or ViceMenu.
+绿色标记对应 81 个上游已核验函数，支持 C++ 和 Lua 示例。橙色标记对应 1,956 个待核验函数，仅列 SDK 声明。核验标签描述上游证据，不保证每个参数的含义或示例运行结果。
 Examples are C++17 helper functions for a ViceHook script thread. They are not standalone plugins.
 Use a separate test save. Unknown parameter semantics are labeled. Runtime behavior has not been retested.
 
 ## Maintenance / 维护
 
-Edit natives.js to update the bilingual entries. Use Python 3.10+ and MinGW g++ to validate against the versioned SDK.
+Edit natives.js and pending.js to update the bilingual entries. Use Python 3.10+ and MinGW g++ and Lua 5.4 (luac) to validate against the versioned SDK.
 
     python check.py path/to/vicehook/sdk/inc
 

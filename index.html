@@ -15,6 +15,7 @@
 <aside>
   <label><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
   <input type="search" id="search"><kbd>/</kbd></label>
+  <select id="filter"></select>
   <div class="row"><strong id="total"></strong><button id="reset"></button></div>
   <nav></nav>
 </aside>
@@ -30,12 +31,13 @@
     <div id="returns"></div>
     <h2 id="example"></h2>
     <div id="warning"></div>
-    <div class="editor"><div class="row"><span>C++17　 /　ViceHook SDK</span><button id="copy"></button></div>
+    <div class="editor"><div class="row"><div class="tabs"><button id="cpp">C++17</button><button id="lua">Lua 5.4</button></div><button id="copy"></button></div>
     <pre id="snippet"></pre></div>
     <p id="hint"></p>
     <footer>ScriptHook VI NativeDB · <a href="NativeDB-LICENSE.txt">CC BY 4.0</a>　/　ViceHook · <a href="ViceHook-LICENSE.txt">MIT</a></footer>
   </article>
 </main>
 <script src="natives.js"></script>
+<script src="pending.js"></script>
 <script src="app.js"></script>
 </html>

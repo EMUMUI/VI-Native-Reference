@@ -18,7 +18,8 @@ const natives = [
     ],
     "code": "void example0(Entity player) {\n    PLAYER::CLEAR_PLAYER_WANTED_LEVEL(player);\n}",
     "warn": true,
-    "line": 4858
+    "line": 4858,
+    "lua": "local function clear_player_wanted_level(player)\n    vh.native(\"PLAYER::CLEAR_PLAYER_WANTED_LEVEL\", player)\nend"
   },
   {
     "name": "DISABLE_CONTROL_ACTION",
@@ -49,7 +50,8 @@ const natives = [
     ],
     "code": "void example1(int group, Hash control, BOOL flag) {\n    PAD::DISABLE_CONTROL_ACTION(group, control, flag);\n}",
     "warn": false,
-    "line": 3187
+    "line": 3187,
+    "lua": "local function disable_control_action(group, control, flag)\n    vh.native(\"PAD::DISABLE_CONTROL_ACTION\", group, control, flag)\nend"
   },
   {
     "name": "ENABLE_CONTROL_ACTION",
@@ -80,7 +82,8 @@ const natives = [
     ],
     "code": "void example2(int group, Hash control, BOOL flag) {\n    PAD::ENABLE_CONTROL_ACTION(group, control, flag);\n}",
     "warn": false,
-    "line": 3189
+    "line": 3189,
+    "lua": "local function enable_control_action(group, control, flag)\n    vh.native(\"PAD::ENABLE_CONTROL_ACTION\", group, control, flag)\nend"
   },
   {
     "name": "GET_CLOCK_DAY_OF_MONTH",
@@ -95,7 +98,8 @@ const natives = [
     ],
     "code": "int example3() {\n    return CLOCK::GET_CLOCK_DAY_OF_MONTH();\n}",
     "warn": false,
-    "line": 801
+    "line": 801,
+    "lua": "local function get_clock_day_of_month()\n    return vh.native(\"CLOCK::GET_CLOCK_DAY_OF_MONTH\")\nend"
   },
   {
     "name": "GET_CLOCK_DAY_OF_WEEK",
@@ -110,7 +114,8 @@ const natives = [
     ],
     "code": "int example4() {\n    return CLOCK::GET_CLOCK_DAY_OF_WEEK();\n}",
     "warn": false,
-    "line": 803
+    "line": 803,
+    "lua": "local function get_clock_day_of_week()\n    return vh.native(\"CLOCK::GET_CLOCK_DAY_OF_WEEK\")\nend"
   },
   {
     "name": "GET_CLOCK_HOURS",
@@ -125,7 +130,8 @@ const natives = [
     ],
     "code": "int example5() {\n    return CLOCK::GET_CLOCK_HOURS();\n}",
     "warn": false,
-    "line": 805
+    "line": 805,
+    "lua": "local function get_clock_hours()\n    return vh.native(\"CLOCK::GET_CLOCK_HOURS\")\nend"
   },
   {
     "name": "GET_CLOCK_MINUTES",
@@ -140,7 +146,8 @@ const natives = [
     ],
     "code": "int example6() {\n    return CLOCK::GET_CLOCK_MINUTES();\n}",
     "warn": false,
-    "line": 807
+    "line": 807,
+    "lua": "local function get_clock_minutes()\n    return vh.native(\"CLOCK::GET_CLOCK_MINUTES\")\nend"
   },
   {
     "name": "GET_CLOCK_MONTH",
@@ -155,7 +162,8 @@ const natives = [
     ],
     "code": "int example7() {\n    return CLOCK::GET_CLOCK_MONTH();\n}",
     "warn": false,
-    "line": 809
+    "line": 809,
+    "lua": "local function get_clock_month()\n    return vh.native(\"CLOCK::GET_CLOCK_MONTH\")\nend"
   },
   {
     "name": "GET_CLOCK_SECONDS",
@@ -170,7 +178,8 @@ const natives = [
     ],
     "code": "int example8() {\n    return CLOCK::GET_CLOCK_SECONDS();\n}",
     "warn": false,
-    "line": 811
+    "line": 811,
+    "lua": "local function get_clock_seconds()\n    return vh.native(\"CLOCK::GET_CLOCK_SECONDS\")\nend"
   },
   {
     "name": "GET_CLOCK_YEAR",
@@ -185,7 +194,8 @@ const natives = [
     ],
     "code": "int example9() {\n    return CLOCK::GET_CLOCK_YEAR();\n}",
     "warn": false,
-    "line": 813
+    "line": 813,
+    "lua": "local function get_clock_year()\n    return vh.native(\"CLOCK::GET_CLOCK_YEAR\")\nend"
   },
   {
     "name": "GET_ENTITY_COORDS",
@@ -211,7 +221,8 @@ const natives = [
     ],
     "code": "Vector3 example10(Entity entity) {\n    return ENTITY::GET_ENTITY_COORDS(entity, FALSE);\n}",
     "warn": false,
-    "line": 994
+    "line": 994,
+    "lua": "local function get_entity_coords(entity)\n    return vh.native(\"ENTITY::GET_ENTITY_COORDS\", entity, false)\nend"
   },
   {
     "name": "GET_ENTITY_HEALTH",
@@ -232,7 +243,8 @@ const natives = [
     ],
     "code": "int example11(Entity entity) {\n    return ENTITY::GET_ENTITY_HEALTH(entity);\n}",
     "warn": false,
-    "line": 1000
+    "line": 1000,
+    "lua": "local function get_entity_health(entity)\n    return vh.native(\"ENTITY::GET_ENTITY_HEALTH\", entity)\nend"
   },
   {
     "name": "GET_ENTITY_HEIGHT_ABOVE_GROUND",
@@ -258,7 +270,8 @@ const natives = [
     ],
     "code": "float example12(Entity entity) {\n    return ENTITY::GET_ENTITY_HEIGHT_ABOVE_GROUND(entity, FALSE);\n}",
     "warn": false,
-    "line": 1004
+    "line": 1004,
+    "lua": "local function get_entity_height_above_ground(entity)\n    return vh.native(\"ENTITY::GET_ENTITY_HEIGHT_ABOVE_GROUND\", entity, false)\nend"
   },
   {
     "name": "GET_ENTITY_MAX_HEALTH",
@@ -284,7 +297,8 @@ const natives = [
     ],
     "code": "int example13(Entity entity) {\n    return ENTITY::GET_ENTITY_MAX_HEALTH(entity, FALSE);\n}",
     "warn": false,
-    "line": 1008
+    "line": 1008,
+    "lua": "local function get_entity_max_health(entity)\n    return vh.native(\"ENTITY::GET_ENTITY_MAX_HEALTH\", entity, false)\nend"
   },
   {
     "name": "GET_ENTITY_ROTATION",
@@ -310,7 +324,8 @@ const natives = [
     ],
     "code": "Vector3 example14(Entity entity) {\n    return ENTITY::GET_ENTITY_ROTATION(entity, 2);\n}",
     "warn": false,
-    "line": 1018
+    "line": 1018,
+    "lua": "local function get_entity_rotation(entity)\n    return vh.native(\"ENTITY::GET_ENTITY_ROTATION\", entity, 2)\nend"
   },
   {
     "name": "GET_ENTITY_UPRIGHT_VALUE",
@@ -331,7 +346,8 @@ const natives = [
     ],
     "code": "float example15(Entity entity) {\n    return ENTITY::GET_ENTITY_UPRIGHT_VALUE(entity);\n}",
     "warn": false,
-    "line": 1032
+    "line": 1032,
+    "lua": "local function get_entity_upright_value(entity)\n    return vh.native(\"ENTITY::GET_ENTITY_UPRIGHT_VALUE\", entity)\nend"
   },
   {
     "name": "GET_FRAME_TIME",
@@ -346,7 +362,8 @@ const natives = [
     ],
     "code": "float example16() {\n    return MISC::GET_FRAME_TIME();\n}",
     "warn": false,
-    "line": 2476
+    "line": 2476,
+    "lua": "local function get_frame_time()\n    return vh.native(\"MISC::GET_FRAME_TIME\")\nend"
   },
   {
     "name": "GET_GAME_TIMER",
@@ -361,7 +378,8 @@ const natives = [
     ],
     "code": "int example17() {\n    return MISC::GET_GAME_TIMER();\n}",
     "warn": false,
-    "line": 2478
+    "line": 2478,
+    "lua": "local function get_game_timer()\n    return vh.native(\"MISC::GET_GAME_TIMER\")\nend"
   },
   {
     "name": "GET_OFFSET_FROM_ENTITY_GIVEN_WORLD_COORDS",
@@ -387,7 +405,8 @@ const natives = [
     ],
     "code": "Vector3 example18(Entity entity, Vector3 point) {\n    return ENTITY::GET_OFFSET_FROM_ENTITY_GIVEN_WORLD_COORDS(entity, point);\n}",
     "warn": false,
-    "line": 1038
+    "line": 1038,
+    "lua": "local function get_offset_from_entity_given_world_coords(entity, point)\n    return vh.native(\"ENTITY::GET_OFFSET_FROM_ENTITY_GIVEN_WORLD_COORDS\", entity, point)\nend"
   },
   {
     "name": "GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS",
@@ -413,7 +432,8 @@ const natives = [
     ],
     "code": "Vector3 example19(Entity entity, Vector3 offset) {\n    return ENTITY::GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS(entity, offset);\n}",
     "warn": false,
-    "line": 1040
+    "line": 1040,
+    "lua": "local function get_offset_from_entity_in_world_coords(entity, offset)\n    return vh.native(\"ENTITY::GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS\", entity, offset)\nend"
   },
   {
     "name": "GET_PLAYERS_LAST_VEHICLE",
@@ -428,7 +448,8 @@ const natives = [
     ],
     "code": "Entity example20() {\n    return PLAYER::GET_PLAYERS_LAST_VEHICLE();\n}",
     "warn": false,
-    "line": 4868
+    "line": 4868,
+    "lua": "local function get_players_last_vehicle()\n    return vh.native(\"PLAYER::GET_PLAYERS_LAST_VEHICLE\")\nend"
   },
   {
     "name": "GET_PLAYER_WANTED_LEVEL",
@@ -449,7 +470,8 @@ const natives = [
     ],
     "code": "int example21(Entity player) {\n    return PLAYER::GET_PLAYER_WANTED_LEVEL(player);\n}",
     "warn": false,
-    "line": 4878
+    "line": 4878,
+    "lua": "local function get_player_wanted_level(player)\n    return vh.native(\"PLAYER::GET_PLAYER_WANTED_LEVEL\", player)\nend"
   },
   {
     "name": "IS_CONTROL_JUST_PRESSED",
@@ -475,7 +497,8 @@ const natives = [
     ],
     "code": "BOOL example22(int group, Hash control) {\n    return PAD::IS_CONTROL_JUST_PRESSED(group, control);\n}",
     "warn": false,
-    "line": 3199
+    "line": 3199,
+    "lua": "local function is_control_just_pressed(group, control)\n    return vh.native(\"PAD::IS_CONTROL_JUST_PRESSED\", group, control)\nend"
   },
   {
     "name": "IS_CONTROL_PRESSED",
@@ -501,7 +524,8 @@ const natives = [
     ],
     "code": "BOOL example23(int group, Hash control) {\n    return PAD::IS_CONTROL_PRESSED(group, control);\n}",
     "warn": false,
-    "line": 3203
+    "line": 3203,
+    "lua": "local function is_control_pressed(group, control)\n    return vh.native(\"PAD::IS_CONTROL_PRESSED\", group, control)\nend"
   },
   {
     "name": "PLAYER_PED_ID",
@@ -516,7 +540,8 @@ const natives = [
     ],
     "code": "Entity example24() {\n    return PLAYER::PLAYER_PED_ID();\n}",
     "warn": false,
-    "line": 4910
+    "line": 4910,
+    "lua": "local function player_ped_id()\n    return vh.native(\"PLAYER::PLAYER_PED_ID\")\nend"
   },
   {
     "name": "PRINTBOOL",
@@ -537,7 +562,8 @@ const natives = [
     ],
     "code": "void example25() {\n    DEBUG::PRINTBOOL(TRUE);\n}",
     "warn": false,
-    "line": 891
+    "line": 891,
+    "lua": "local function printbool()\n    vh.native(\"DEBUG::PRINTBOOL\", true)\nend"
   },
   {
     "name": "PRINTFLOAT",
@@ -558,7 +584,8 @@ const natives = [
     ],
     "code": "void example26() {\n    DEBUG::PRINTFLOAT(0.5f);\n}",
     "warn": false,
-    "line": 893
+    "line": 893,
+    "lua": "local function printfloat()\n    vh.native(\"DEBUG::PRINTFLOAT\", 0.5)\nend"
   },
   {
     "name": "PRINTINT",
@@ -579,7 +606,8 @@ const natives = [
     ],
     "code": "void example27() {\n    DEBUG::PRINTINT(42);\n}",
     "warn": false,
-    "line": 895
+    "line": 895,
+    "lua": "local function printint()\n    vh.native(\"DEBUG::PRINTINT\", 42)\nend"
   },
   {
     "name": "PRINTSTRING",
@@ -600,7 +628,8 @@ const natives = [
     ],
     "code": "void example28(Any stringCell) {\n    DEBUG::PRINTSTRING(stringCell);\n}",
     "warn": false,
-    "line": 897
+    "line": 897,
+    "lua": "local function printstring(stringCell)\n    vh.native(\"DEBUG::PRINTSTRING\", stringCell)\nend"
   },
   {
     "name": "PRINTVECTOR",
@@ -621,7 +650,8 @@ const natives = [
     ],
     "code": "void example29(Vector3 vector) {\n    DEBUG::PRINTVECTOR(vector);\n}",
     "warn": false,
-    "line": 899
+    "line": 899,
+    "lua": "local function printvector(vector)\n    vh.native(\"DEBUG::PRINTVECTOR\", vector)\nend"
   },
   {
     "name": "SET_CLOCK_TIME",
@@ -657,7 +687,8 @@ const natives = [
     ],
     "code": "void example30() {\n    CLOCK::SET_CLOCK_TIME(12, 0, 0, FALSE);\n}",
     "warn": true,
-    "line": 823
+    "line": 823,
+    "lua": "local function set_clock_time()\n    vh.native(\"CLOCK::SET_CLOCK_TIME\", 12, 0, 0, false)\nend"
   },
   {
     "name": "SET_ENTITY_COORDS",
@@ -708,7 +739,8 @@ const natives = [
     ],
     "code": "void example31(Entity entity, Vector3 point) {\n    ENTITY::SET_ENTITY_COORDS(entity, point, FALSE, FALSE, FALSE, FALSE, -1.0f);\n}",
     "warn": true,
-    "line": 1154
+    "line": 1154,
+    "lua": "local function set_entity_coords(entity, point)\n    vh.native(\"ENTITY::SET_ENTITY_COORDS\", entity, point, false, false, false, false, -1.0)\nend"
   },
   {
     "name": "SET_ENTITY_HEALTH",
@@ -749,7 +781,8 @@ const natives = [
     ],
     "code": "void example32(Entity entity, int health) {\n    ENTITY::SET_ENTITY_HEALTH(entity, health, Entity{}, FALSE, FALSE);\n}",
     "warn": true,
-    "line": 1164
+    "line": 1164,
+    "lua": "local function set_entity_health(entity, health)\n    vh.native(\"ENTITY::SET_ENTITY_HEALTH\", entity, health, nil, false, false)\nend"
   },
   {
     "name": "SET_ENTITY_INVINCIBLE",
@@ -775,7 +808,8 @@ const natives = [
     ],
     "code": "void example33(Entity entity, BOOL enabled) {\n    ENTITY::SET_ENTITY_INVINCIBLE(entity, enabled);\n}",
     "warn": true,
-    "line": 1166
+    "line": 1166,
+    "lua": "local function set_entity_invincible(entity, enabled)\n    vh.native(\"ENTITY::SET_ENTITY_INVINCIBLE\", entity, enabled)\nend"
   },
   {
     "name": "SET_MAX_WANTED_LEVEL",
@@ -796,7 +830,8 @@ const natives = [
     ],
     "code": "void example34(int level) {\n    PLAYER::SET_MAX_WANTED_LEVEL(level);\n}",
     "warn": true,
-    "line": 4934
+    "line": 4934,
+    "lua": "local function set_max_wanted_level(level)\n    vh.native(\"PLAYER::SET_MAX_WANTED_LEVEL\", level)\nend"
   },
   {
     "name": "SET_WEATHER_TYPE",
@@ -847,7 +882,8 @@ const natives = [
     ],
     "code": "void example35(Hash weather, BOOL flag1, BOOL flag2, BOOL flag3, float amount, BOOL flag5, BOOL flag6) {\n    MISC::SET_WEATHER_TYPE(weather, flag1, flag2, flag3, amount, flag5, flag6);\n}",
     "warn": true,
-    "line": 2546
+    "line": 2546,
+    "lua": "local function set_weather_type(weather, flag1, flag2, flag3, amount, flag5, flag6)\n    vh.native(\"MISC::SET_WEATHER_TYPE\", weather, flag1, flag2, flag3, amount, flag5, flag6)\nend"
   },
   {
     "name": "VI_GET_AREA_COORDS",
@@ -868,7 +904,8 @@ const natives = [
     ],
     "code": "Vector3 example36(int area) {\n    return SCRIPT::VI_GET_AREA_COORDS(area);\n}",
     "warn": false,
-    "line": 5893
+    "line": 5893,
+    "lua": "local function vi_get_area_coords(area)\n    return vh.native(\"SCRIPT::VI_GET_AREA_COORDS\", area)\nend"
   },
   {
     "name": "VI_GET_CLOCK_EPOCH_SECONDS",
@@ -883,7 +920,8 @@ const natives = [
     ],
     "code": "int example37() {\n    return CLOCK::VI_GET_CLOCK_EPOCH_SECONDS();\n}",
     "warn": false,
-    "line": 825
+    "line": 825,
+    "lua": "local function vi_get_clock_epoch_seconds()\n    return vh.native(\"CLOCK::VI_GET_CLOCK_EPOCH_SECONDS\")\nend"
   },
   {
     "name": "VI_GET_ENTITY_BONE_POSITION_PACKED",
@@ -909,7 +947,8 @@ const natives = [
     ],
     "code": "Vector3 example38(Entity entity, int bone) {\n    return ENTITY::VI_GET_ENTITY_BONE_POSITION_PACKED(entity, bone);\n}",
     "warn": false,
-    "line": 1210
+    "line": 1210,
+    "lua": "local function vi_get_entity_bone_position_packed(entity, bone)\n    return vh.native(\"ENTITY::VI_GET_ENTITY_BONE_POSITION_PACKED\", entity, bone)\nend"
   },
   {
     "name": "VI_GET_PED_VITAL",
@@ -935,7 +974,8 @@ const natives = [
     ],
     "code": "float example39(Entity ped, int vital) {\n    return PED::VI_GET_PED_VITAL(ped, vital);\n}",
     "warn": false,
-    "line": 3873
+    "line": 3873,
+    "lua": "local function vi_get_ped_vital(ped, vital)\n    return vh.native(\"PED::VI_GET_PED_VITAL\", ped, vital)\nend"
   },
   {
     "name": "VI_GET_PED_VITAL_MAX",
@@ -961,7 +1001,8 @@ const natives = [
     ],
     "code": "float example40(Entity ped, int vital) {\n    return PED::VI_GET_PED_VITAL_MAX(ped, vital);\n}",
     "warn": false,
-    "line": 3875
+    "line": 3875,
+    "lua": "local function vi_get_ped_vital_max(ped, vital)\n    return vh.native(\"PED::VI_GET_PED_VITAL_MAX\", ped, vital)\nend"
   },
   {
     "name": "VI_GET_PERSCHAR_CHARACTER_HASH",
@@ -982,7 +1023,8 @@ const natives = [
     ],
     "code": "int example41(Entity perschar) {\n    return PERSCHAR::VI_GET_PERSCHAR_CHARACTER_HASH(perschar);\n}",
     "warn": false,
-    "line": 4808
+    "line": 4808,
+    "lua": "local function vi_get_perschar_character_hash(perschar)\n    return vh.native(\"PERSCHAR::VI_GET_PERSCHAR_CHARACTER_HASH\", perschar)\nend"
   },
   {
     "name": "VI_GET_PERSISTENT_CHARACTER",
@@ -1003,7 +1045,8 @@ const natives = [
     ],
     "code": "Entity example42(Hash character) {\n    return PERSCHAR::VI_GET_PERSISTENT_CHARACTER(character);\n}",
     "warn": false,
-    "line": 4810
+    "line": 4810,
+    "lua": "local function vi_get_persistent_character(character)\n    return vh.native(\"PERSCHAR::VI_GET_PERSISTENT_CHARACTER\", character)\nend"
   },
   {
     "name": "VI_GET_PLAYERS_LAST_VEHICLE_B",
@@ -1018,7 +1061,8 @@ const natives = [
     ],
     "code": "Entity example43() {\n    return PLAYER::VI_GET_PLAYERS_LAST_VEHICLE_B();\n}",
     "warn": false,
-    "line": 4970
+    "line": 4970,
+    "lua": "local function vi_get_players_last_vehicle_b()\n    return vh.native(\"PLAYER::VI_GET_PLAYERS_LAST_VEHICLE_B\")\nend"
   },
   {
     "name": "VI_GET_PLAYER_CHARACTER_HASH",
@@ -1039,7 +1083,8 @@ const natives = [
     ],
     "code": "int example44(int playerIndex) {\n    return PLAYER::VI_GET_PLAYER_CHARACTER_HASH(playerIndex);\n}",
     "warn": false,
-    "line": 4972
+    "line": 4972,
+    "lua": "local function vi_get_player_character_hash(playerIndex)\n    return vh.native(\"PLAYER::VI_GET_PLAYER_CHARACTER_HASH\", playerIndex)\nend"
   },
   {
     "name": "VI_GET_SCRIPT_AREA_BY_NAME",
@@ -1060,7 +1105,8 @@ const natives = [
     ],
     "code": "int example45(int areaName) {\n    return SCRIPT::VI_GET_SCRIPT_AREA_BY_NAME(areaName);\n}",
     "warn": false,
-    "line": 5895
+    "line": 5895,
+    "lua": "local function vi_get_script_area_by_name(areaName)\n    return vh.native(\"SCRIPT::VI_GET_SCRIPT_AREA_BY_NAME\", areaName)\nend"
   },
   {
     "name": "VI_GET_SCRIPT_ARRAY_BY_NAME",
@@ -1081,7 +1127,8 @@ const natives = [
     ],
     "code": "Any example46(Hash nameHash) {\n    return SCRIPT::VI_GET_SCRIPT_ARRAY_BY_NAME(nameHash);\n}",
     "warn": false,
-    "line": 5897
+    "line": 5897,
+    "lua": "local function vi_get_script_array_by_name(nameHash)\n    return vh.native(\"SCRIPT::VI_GET_SCRIPT_ARRAY_BY_NAME\", nameHash)\nend"
   },
   {
     "name": "VI_GET_SCRIPT_ARRAY_ELEMENT_BY_NAME",
@@ -1107,7 +1154,8 @@ const natives = [
     ],
     "code": "int example47(Hash nameHash, int index) {\n    return SCRIPT::VI_GET_SCRIPT_ARRAY_ELEMENT_BY_NAME(nameHash, index);\n}",
     "warn": false,
-    "line": 5899
+    "line": 5899,
+    "lua": "local function vi_get_script_array_element_by_name(nameHash, index)\n    return vh.native(\"SCRIPT::VI_GET_SCRIPT_ARRAY_ELEMENT_BY_NAME\", nameHash, index)\nend"
   },
   {
     "name": "VI_GET_SCRIPT_ARRAY_LENGTH_BY_NAME",
@@ -1128,7 +1176,8 @@ const natives = [
     ],
     "code": "int example48(Hash nameHash) {\n    return SCRIPT::VI_GET_SCRIPT_ARRAY_LENGTH_BY_NAME(nameHash);\n}",
     "warn": false,
-    "line": 5901
+    "line": 5901,
+    "lua": "local function vi_get_script_array_length_by_name(nameHash)\n    return vh.native(\"SCRIPT::VI_GET_SCRIPT_ARRAY_LENGTH_BY_NAME\", nameHash)\nend"
   },
   {
     "name": "VI_GET_SCRIPT_ENTITY_BY_NAME",
@@ -1149,7 +1198,8 @@ const natives = [
     ],
     "code": "Entity example49(Hash nameHash) {\n    return SCRIPT::VI_GET_SCRIPT_ENTITY_BY_NAME(nameHash);\n}",
     "warn": false,
-    "line": 5903
+    "line": 5903,
+    "lua": "local function vi_get_script_entity_by_name(nameHash)\n    return vh.native(\"SCRIPT::VI_GET_SCRIPT_ENTITY_BY_NAME\", nameHash)\nend"
   },
   {
     "name": "VI_GET_SCRIPT_INDEX_BY_NAME",
@@ -1170,7 +1220,8 @@ const natives = [
     ],
     "code": "int example50(Hash nameHash) {\n    return SCRIPT::VI_GET_SCRIPT_INDEX_BY_NAME(nameHash);\n}",
     "warn": false,
-    "line": 5905
+    "line": 5905,
+    "lua": "local function vi_get_script_index_by_name(nameHash)\n    return vh.native(\"SCRIPT::VI_GET_SCRIPT_INDEX_BY_NAME\", nameHash)\nend"
   },
   {
     "name": "VI_GET_SCRIPT_PERSCHAR_BY_NAME",
@@ -1191,7 +1242,8 @@ const natives = [
     ],
     "code": "Entity example51(Hash nameHash) {\n    return SCRIPT::VI_GET_SCRIPT_PERSCHAR_BY_NAME(nameHash);\n}",
     "warn": false,
-    "line": 5907
+    "line": 5907,
+    "lua": "local function vi_get_script_perschar_by_name(nameHash)\n    return vh.native(\"SCRIPT::VI_GET_SCRIPT_PERSCHAR_BY_NAME\", nameHash)\nend"
   },
   {
     "name": "VI_GET_SCRIPT_PROP_BY_NAME",
@@ -1212,7 +1264,8 @@ const natives = [
     ],
     "code": "Entity example52(Hash nameHash) {\n    return SCRIPT::VI_GET_SCRIPT_PROP_BY_NAME(nameHash);\n}",
     "warn": false,
-    "line": 5909
+    "line": 5909,
+    "lua": "local function vi_get_script_prop_by_name(nameHash)\n    return vh.native(\"SCRIPT::VI_GET_SCRIPT_PROP_BY_NAME\", nameHash)\nend"
   },
   {
     "name": "VI_GET_SCRIPT_VEHICLE_BY_NAME",
@@ -1233,7 +1286,8 @@ const natives = [
     ],
     "code": "Entity example53(Hash nameHash) {\n    return SCRIPT::VI_GET_SCRIPT_VEHICLE_BY_NAME(nameHash);\n}",
     "warn": false,
-    "line": 5911
+    "line": 5911,
+    "lua": "local function vi_get_script_vehicle_by_name(nameHash)\n    return vh.native(\"SCRIPT::VI_GET_SCRIPT_VEHICLE_BY_NAME\", nameHash)\nend"
   },
   {
     "name": "VI_GET_SECONDARY_PLAYER_PED",
@@ -1248,7 +1302,8 @@ const natives = [
     ],
     "code": "Entity example54() {\n    return PLAYER::VI_GET_SECONDARY_PLAYER_PED();\n}",
     "warn": false,
-    "line": 4976
+    "line": 4976,
+    "lua": "local function vi_get_secondary_player_ped()\n    return vh.native(\"PLAYER::VI_GET_SECONDARY_PLAYER_PED\")\nend"
   },
   {
     "name": "VI_IS_PED_USABLE",
@@ -1274,7 +1329,8 @@ const natives = [
     ],
     "code": "BOOL example55(Entity ped, int condition) {\n    return PED::VI_IS_PED_USABLE(ped, condition);\n}",
     "warn": false,
-    "line": 3877
+    "line": 3877,
+    "lua": "local function vi_is_ped_usable(ped, condition)\n    return vh.native(\"PED::VI_IS_PED_USABLE\", ped, condition)\nend"
   },
   {
     "name": "VI_IS_POINT_IN_AREA",
@@ -1300,7 +1356,8 @@ const natives = [
     ],
     "code": "BOOL example56(int area, Vector3 point) {\n    return SCRIPT::VI_IS_POINT_IN_AREA(area, point);\n}",
     "warn": false,
-    "line": 5913
+    "line": 5913,
+    "lua": "local function vi_is_point_in_area(area, point)\n    return vh.native(\"SCRIPT::VI_IS_POINT_IN_AREA\", area, point)\nend"
   },
   {
     "name": "VI_SET_PED_VITAL",
@@ -1331,7 +1388,8 @@ const natives = [
     ],
     "code": "void example57(Entity ped, int vital) {\n    const float maximum = PED::VI_GET_PED_VITAL_MAX(ped, vital);\n    if (maximum <= 0) return;\n    PED::VI_SET_PED_VITAL(ped, maximum, vital);\n}",
     "warn": true,
-    "line": 3879
+    "line": 3879,
+    "lua": "local function vi_set_ped_vital(ped, vital)\n    local maximum = vh.native(\"PED::VI_GET_PED_VITAL_MAX\", ped, vital)\n    if maximum <= 0 then return end\n    vh.native(\"PED::VI_SET_PED_VITAL\", ped, maximum, vital)\nend"
   },
   {
     "name": "VI_CLEAR_HUD_MESSAGE",
@@ -1357,7 +1415,8 @@ const natives = [
     ],
     "code": "void example58(int message) {\n    TASK::VI_CLEAR_HUD_MESSAGE(7, message);\n}",
     "warn": true,
-    "line": 6556
+    "line": 6556,
+    "lua": "local function vi_clear_hud_message(message)\n    vh.native(\"TASK::VI_CLEAR_HUD_MESSAGE\", 7, message)\nend"
   },
   {
     "name": "VI_CHANGE_PLAYER_PED",
@@ -1398,7 +1457,8 @@ const natives = [
     ],
     "code": "BOOL example59(int playerIndex, Entity ped) {\n    return _UNNAMED::VI_CHANGE_PLAYER_PED(playerIndex, ped, FALSE, TRUE, FALSE);\n}",
     "warn": true,
-    "line": 8220
+    "line": 8220,
+    "lua": "local function vi_change_player_ped(playerIndex, ped)\n    return vh.native(\"_UNNAMED::VI_CHANGE_PLAYER_PED\", playerIndex, ped, false, true, false)\nend"
   },
   {
     "name": "VI_GET_CHARACTER_ID_FROM_RECORD_HASH",
@@ -1419,7 +1479,8 @@ const natives = [
     ],
     "code": "int example60(int record) {\n    return _UNNAMED::VI_GET_CHARACTER_ID_FROM_RECORD_HASH(record);\n}",
     "warn": false,
-    "line": 8228
+    "line": 8228,
+    "lua": "local function vi_get_character_id_from_record_hash(record)\n    return vh.native(\"_UNNAMED::VI_GET_CHARACTER_ID_FROM_RECORD_HASH\", record)\nend"
   },
   {
     "name": "VI_GET_LEADS_RELATIONSHIP_LEVEL",
@@ -1434,7 +1495,8 @@ const natives = [
     ],
     "code": "Hash example61() {\n    return PLAYER::VI_GET_LEADS_RELATIONSHIP_LEVEL();\n}",
     "warn": false,
-    "line": 4966
+    "line": 4966,
+    "lua": "local function vi_get_leads_relationship_level()\n    return vh.native(\"PLAYER::VI_GET_LEADS_RELATIONSHIP_LEVEL\")\nend"
   },
   {
     "name": "VI_GET_HUD_MESSAGE_STATUS",
@@ -1460,7 +1522,8 @@ const natives = [
     ],
     "code": "Hash example62(int message) {\n    return TASK::VI_GET_HUD_MESSAGE_STATUS(7, message);\n}",
     "warn": false,
-    "line": 6558
+    "line": 6558,
+    "lua": "local function vi_get_hud_message_status(message)\n    return vh.native(\"TASK::VI_GET_HUD_MESSAGE_STATUS\", 7, message)\nend"
   },
   {
     "name": "VI_APPLY_ITEM_TO_PED",
@@ -1496,7 +1559,8 @@ const natives = [
     ],
     "code": "BOOL example63(Entity ped, Any requestA, int requestB) {\n    return _UNNAMED::VI_APPLY_ITEM_TO_PED(ped, requestA, requestB, FALSE);\n}",
     "warn": true,
-    "line": 8218
+    "line": 8218,
+    "lua": "local function vi_apply_item_to_ped(ped, requestA, requestB)\n    return vh.native(\"_UNNAMED::VI_APPLY_ITEM_TO_PED\", ped, requestA, requestB, false)\nend"
   },
   {
     "name": "VI_GET_CHARACTER_ATTRIBUTE_BASE_RANK",
@@ -1522,7 +1586,8 @@ const natives = [
     ],
     "code": "int example64(Hash character) {\n    return _UNNAMED::VI_GET_CHARACTER_ATTRIBUTE_BASE_RANK(character, 29);\n}",
     "warn": false,
-    "line": 8226
+    "line": 8226,
+    "lua": "local function vi_get_character_attribute_base_rank(character)\n    return vh.native(\"_UNNAMED::VI_GET_CHARACTER_ATTRIBUTE_BASE_RANK\", character, 29)\nend"
   },
   {
     "name": "VI_GET_LEADS_RELATIONSHIP_VALUE",
@@ -1537,7 +1602,8 @@ const natives = [
     ],
     "code": "float example65() {\n    return PLAYER::VI_GET_LEADS_RELATIONSHIP_VALUE();\n}",
     "warn": false,
-    "line": 4968
+    "line": 4968,
+    "lua": "local function vi_get_leads_relationship_value()\n    return vh.native(\"PLAYER::VI_GET_LEADS_RELATIONSHIP_VALUE\")\nend"
   },
   {
     "name": "VI_IS_AWARD_GIVEN_TO_INVENTORY",
@@ -1563,7 +1629,8 @@ const natives = [
     ],
     "code": "BOOL example66(int inventory, int award) {\n    return _UNNAMED::VI_IS_AWARD_GIVEN_TO_INVENTORY(inventory, award);\n}",
     "warn": false,
-    "line": 8234
+    "line": 8234,
+    "lua": "local function vi_is_award_given_to_inventory(inventory, award)\n    return vh.native(\"_UNNAMED::VI_IS_AWARD_GIVEN_TO_INVENTORY\", inventory, award)\nend"
   },
   {
     "name": "VI_SET_WEATHER_SEASON",
@@ -1589,7 +1656,8 @@ const natives = [
     ],
     "code": "void example67(int season, int phase) {\n    MISC::VI_SET_WEATHER_SEASON(season, phase);\n}",
     "warn": true,
-    "line": 2560
+    "line": 2560,
+    "lua": "local function vi_set_weather_season(season, phase)\n    vh.native(\"MISC::VI_SET_WEATHER_SEASON\", season, phase)\nend"
   },
   {
     "name": "VI_COPY_PED_OUTFIT_TO_COLLECTION",
@@ -1615,7 +1683,8 @@ const natives = [
     ],
     "code": "BOOL example68(Entity ped, int collection) {\n    return _UNNAMED::VI_COPY_PED_OUTFIT_TO_COLLECTION(ped, collection);\n}",
     "warn": true,
-    "line": 8222
+    "line": 8222,
+    "lua": "local function vi_copy_ped_outfit_to_collection(ped, collection)\n    return vh.native(\"_UNNAMED::VI_COPY_PED_OUTFIT_TO_COLLECTION\", ped, collection)\nend"
   },
   {
     "name": "VI_GET_DOOR_ID_FROM_NAME_HASH",
@@ -1636,7 +1705,8 @@ const natives = [
     ],
     "code": "Any example69(int door) {\n    return _UNNAMED::VI_GET_DOOR_ID_FROM_NAME_HASH(door);\n}",
     "warn": false,
-    "line": 8230
+    "line": 8230,
+    "lua": "local function vi_get_door_id_from_name_hash(door)\n    return vh.native(\"_UNNAMED::VI_GET_DOOR_ID_FROM_NAME_HASH\", door)\nend"
   },
   {
     "name": "VI_REMOVE_VEHICLE_PART",
@@ -1662,7 +1732,8 @@ const natives = [
     ],
     "code": "void example70(Entity vehicle, int recipe) {\n    _UNNAMED::VI_REMOVE_VEHICLE_PART(vehicle, recipe);\n}",
     "warn": true,
-    "line": 8238
+    "line": 8238,
+    "lua": "local function vi_remove_vehicle_part(vehicle, recipe)\n    vh.native(\"_UNNAMED::VI_REMOVE_VEHICLE_PART\", vehicle, recipe)\nend"
   },
   {
     "name": "VI_START_FREE_ROAM_AUTOSAVE",
@@ -1677,7 +1748,8 @@ const natives = [
     ],
     "code": "BOOL example71() {\n    return _UNNAMED::VI_START_FREE_ROAM_AUTOSAVE();\n}",
     "warn": true,
-    "line": 8242
+    "line": 8242,
+    "lua": "local function vi_start_free_roam_autosave()\n    return vh.native(\"_UNNAMED::VI_START_FREE_ROAM_AUTOSAVE\")\nend"
   },
   {
     "name": "VI_GRANT_AWARD_TO_INVENTORY",
@@ -1703,7 +1775,8 @@ const natives = [
     ],
     "code": "int example72(int inventory, Any payload) {\n    return _UNNAMED::VI_GRANT_AWARD_TO_INVENTORY(inventory, payload);\n}",
     "warn": true,
-    "line": 8232
+    "line": 8232,
+    "lua": "local function vi_grant_award_to_inventory(inventory, payload)\n    return vh.native(\"_UNNAMED::VI_GRANT_AWARD_TO_INVENTORY\", inventory, payload)\nend"
   },
   {
     "name": "VI_DOES_SHOP_OFFER_ITEM",
@@ -1744,7 +1817,8 @@ const natives = [
     ],
     "code": "BOOL example73(int item, int counter, int category) {\n    return _UNNAMED::VI_DOES_SHOP_OFFER_ITEM(item, counter, 0, category, 0);\n}",
     "warn": false,
-    "line": 8224
+    "line": 8224,
+    "lua": "local function vi_does_shop_offer_item(item, counter, category)\n    return vh.native(\"_UNNAMED::VI_DOES_SHOP_OFFER_ITEM\", item, counter, 0, category, 0)\nend"
   },
   {
     "name": "VI_SET_BLIP_LABEL",
@@ -1770,7 +1844,8 @@ const natives = [
     ],
     "code": "void example74(int blip, int label) {\n    _UNNAMED::VI_SET_BLIP_LABEL(blip, label);\n}",
     "warn": true,
-    "line": 8240
+    "line": 8240,
+    "lua": "local function vi_set_blip_label(blip, label)\n    vh.native(\"_UNNAMED::VI_SET_BLIP_LABEL\", blip, label)\nend"
   },
   {
     "name": "VI_SET_LEADS_RELATIONSHIP_VALUE",
@@ -1796,7 +1871,8 @@ const natives = [
     ],
     "code": "void example75(int arg0, int arg1) {\n    PLAYER::VI_SET_LEADS_RELATIONSHIP_VALUE(arg0, arg1);\n}",
     "warn": true,
-    "line": 4982
+    "line": 4982,
+    "lua": "local function vi_set_leads_relationship_value(arg0, arg1)\n    vh.native(\"PLAYER::VI_SET_LEADS_RELATIONSHIP_VALUE\", arg0, arg1)\nend"
   },
   {
     "name": "VI_CREATE_OUTFIT_COLLECTION",
@@ -1811,7 +1887,8 @@ const natives = [
     ],
     "code": "int example76() {\n    return PLAYER::VI_CREATE_OUTFIT_COLLECTION();\n}",
     "warn": true,
-    "line": 4962
+    "line": 4962,
+    "lua": "local function vi_create_outfit_collection()\n    return vh.native(\"PLAYER::VI_CREATE_OUTFIT_COLLECTION\")\nend"
   },
   {
     "name": "VI_ADD_VEHICLE_PART",
@@ -1837,7 +1914,8 @@ const natives = [
     ],
     "code": "void example77(Entity vehicle, int recipe) {\n    _UNNAMED::VI_ADD_VEHICLE_PART(vehicle, recipe);\n}",
     "warn": true,
-    "line": 8216
+    "line": 8216,
+    "lua": "local function vi_add_vehicle_part(vehicle, recipe)\n    vh.native(\"_UNNAMED::VI_ADD_VEHICLE_PART\", vehicle, recipe)\nend"
   },
   {
     "name": "VI_IS_OUTFIT_LOOK_LOADED",
@@ -1863,7 +1941,8 @@ const natives = [
     ],
     "code": "BOOL example78(Any requestA, int requestB) {\n    return _UNNAMED::VI_IS_OUTFIT_LOOK_LOADED(requestA, requestB);\n}",
     "warn": false,
-    "line": 8236
+    "line": 8236,
+    "lua": "local function vi_is_outfit_look_loaded(requestA, requestB)\n    return vh.native(\"_UNNAMED::VI_IS_OUTFIT_LOOK_LOADED\", requestA, requestB)\nend"
   },
   {
     "name": "_GET_ASPECT_RATIO",
@@ -1878,7 +1957,8 @@ const natives = [
     ],
     "code": "float example79() {\n    return GRAPHICS::_GET_ASPECT_RATIO();\n}",
     "warn": false,
-    "line": 1948
+    "line": 1948,
+    "lua": "local function _get_aspect_ratio()\n    return vh.native(\"GRAPHICS::_GET_ASPECT_RATIO\")\nend"
   },
   {
     "name": "_GET_NUM_FREE_SLOTS_IN_PED_POOL",
@@ -1893,6 +1973,7 @@ const natives = [
     ],
     "code": "Hash example80() {\n    return PED::_GET_NUM_FREE_SLOTS_IN_PED_POOL();\n}",
     "warn": false,
-    "line": 4603
+    "line": 4603,
+    "lua": "local function _get_num_free_slots_in_ped_pool()\n    return vh.native(\"PED::_GET_NUM_FREE_SLOTS_IN_PED_POOL\")\nend"
   }
 ];
