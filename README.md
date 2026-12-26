@@ -40,3 +40,10 @@ Select “With evidence” to review leads. Gray markers indicate unnamed entrie
 2. 通过条目中的 GitHub 链接提交来源、对照条件、观察结果与反例。Report sources, controls, observations and counterexamples.
 3. 在独立证据和可重复观察相互印证前保留占位名。Keep the placeholder until repeatable observations corroborate independent evidence.
 4. 避免批量试调用未知函数。Avoid speculative calls. Never attach private saves or account data.
+
+## Hypotheses / 推测用途
+
+[Source snapshot](https://github.com/0x000NULL/vicehook/blob/c6df5f9a864b6bc178147325fc9d7fe557a087d8/data/native-names.json)
+from ViceHook by Ethan Aldrich (MIT). Filtered by full ID for build 1794606036, with Chinese summaries for PLAYER, PED and VEHICLE.
+722 inferred labels supplement the baseline SDK. No inferred entry has been promoted to verified.
+原版声明仍以 v0.31.0 为准。新版命名来自代码和脚本线索。只有可复核的游戏行为记录才能用于实测结论。

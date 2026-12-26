@@ -67,3 +67,19 @@ nav a[data-state=unnamed]::before{background:#74829a}
 #status.unknown,#research{background:#eef3fa;color:#354966}
 #research{padding:14px;margin-bottom:16px;border-radius:8px}
 #note{margin:0 0 8px}
+
+#home{max-width:880px;margin:auto}
+#home h1{font-family:inherit;letter-spacing:-1.6px}
+.eyebrow{color:var(--accent);font:600 12px Consolas,monospace;letter-spacing:1px}
+#find{background:#5336b3;color:white;padding:11px 18px;border-radius:8px}
+#intro,#coverage,#legend{color:#525b74;line-height:1.85}
+#legend{white-space:pre-line;line-height:2}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#cards button{text-align:left;padding:17px;border:1px solid var(--line);border-radius:10px;background:#faf9ff}
+#cards button:hover{border-color:var(--accent);text-decoration:none}
+progress{display:block;width:100%;height:9px;accent-color:var(--accent);margin:12px 0}
+nav a span{display:block;color:#78501a;font:12px/1.5 "Segoe UI",sans-serif}
+#guess{overflow-wrap:anywhere}
+#guess strong{color:#88450d}
+#guess:not(:empty){border-bottom:1px solid #ccd5e2;padding-bottom:12px;margin-bottom:12px}
+@media(max-width:760px){#cards{grid-template-columns:1fr}}

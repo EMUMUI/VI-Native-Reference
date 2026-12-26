@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="style.css">
 <header>
   <button id="menu" aria-label="Menu">☰</button>
-  <a class="brand" href="#GET_ENTITY_COORDS"><b>VI</b> Native Reference</a>
+  <a class="brand" href="#home"><b>VI</b> Native Reference</a>
   <small>GTA VI 1.0.2.1</small>
   <div class="grow"></div>
   <button id="lang"></button>
@@ -20,12 +20,22 @@
   <nav></nav>
 </aside>
 <main>
+  <div id="home" hidden>
+    <div class="eyebrow">GTA VI　 /　 1.0.2.1　 /　 VICEHOOK 0.31.0</div>
+    <h1>VI Native Reference</h1>
+    <p id="intro"></p>
+    <div class="row"><button id="find"></button><a href="#GET_ENTITY_COORDS" id="start"></a></div>
+    <h2 id="progress"></h2><p id="coverage"></p>
+    <div id="cards"></div>
+    <h2 id="guide"></h2><div id="legend"></div>
+    <footer><a href="https://github.com/EMUMUI/VI-Native-Reference">GitHub ↗</a>　·　<a href="NativeDB-LICENSE.txt">NativeDB CC BY 4.0</a>　·　<a href="ViceHook-LICENSE.txt">ViceHook MIT</a></footer>
+  </div>
   <article>
     <div class="row"><div id="path"></div><a id="source"></a></div>
     <h1></h1>
     <div class="row meta"><button id="hash"></button><span id="status"></span></div>
     <p id="info"></p>
-    <div id="research" hidden><p id="note"></p><div class="row"><a id="ref"></a><a id="report"></a></div></div>
+    <div id="research" hidden><div id="guess"></div><p id="note"></p><div class="row"><a id="ref"></a><a id="report"></a></div></div>
     <pre id="signature"></pre>
     <h2 id="params"></h2>
     <section></section>
@@ -41,5 +51,6 @@
 <script src="natives.js"></script>
 <script src="pending.js"></script>
 <script src="unnamed.js"></script>
+<script src="hypotheses.js"></script>
 <script src="app.js"></script>
 </html>

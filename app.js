@@ -45,9 +45,9 @@ function list() {
     const grouped = new Map();
     let count = 0;
     for (const r of catalog) {
-        if (filter.value === 'leads' ? !notes[r.id] : filter.value && filter.value !== statusOf(r)) continue;
+        if (filter.value === 'guess' ? !hypotheses[r.id] : filter.value === 'leads' ? !notes[r.id] : filter.value && filter.value !== statusOf(r)) continue;
         if (term && !r.id.slice(2).includes(hash) &&
-            ![r.ns+'::'+r.name, r.confidence, ...(r.info || []), ...(r.params?.flat() || []), ...(notes[r.id] || [])]
+            ![r.ns+'::'+r.name, r.confidence, ...(r.info || []), ...(r.params?.flat() || []), ...(notes[r.id] || []), ...Object.values(hypotheses[r.id] || {}).filter(v => typeof v === "string")]
                 .some(v => v.toLowerCase().includes(term) || v.toLowerCase().includes(term.replaceAll(' ', '_')))) continue;
         if (!grouped.has(r.ns)) grouped.set(r.ns, []);
         grouped.get(r.ns).push(r);
@@ -61,7 +61,7 @@ function list() {
     for (const group of [...grouped.keys()].sort()) {
         const items = grouped.get(group);
         const section = document.createElement('details');
-        section.open = !!term || current.ns === group;
+        section.open = !!term || (location.hash !== '' && location.hash !== '#home' && current.ns === group);
         const title = document.createElement('summary');
         title.textContent = group + '   ·   ' + items.length;
         section.append(title);
@@ -71,9 +71,15 @@ function list() {
                 const a = document.createElement('a');
                 a.href = '#' + (row.confidence === 'unnamed' ? row.id : row.name);
                 a.textContent = row.name;
+                const h = hypotheses[row.id];
+                if (h) {
+                    const sub = document.createElement('span');
+                    sub.textContent = t('推测 · ','Hypothesis · ')+t(h.zh || h.alias,h.alias);
+                    a.append(sub);
+                }
                 a.dataset.state = statusOf(row);
                 a.title = label(row);
-                if (row === current) a.setAttribute('aria-current','page');
+                if (row === current && location.hash && location.hash !== '#home') a.setAttribute('aria-current','page');
                 a.onclick = () => document.body.classList.remove('open');
                 section.append(a);
             }
@@ -101,6 +107,64 @@ function example(r) {
 }
 $('#cpp').onclick = () => { lua = false; example(selected()); };
 $('#lua').onclick = () => { lua = true; example(selected()); };
+const focusGroups = ['PLAYER', 'PED', 'VEHICLE'];
+const checks = {
+    '0x11826210DD9800F0': ['对照单人活动、同伴在场和切换角色三种场景。','Compare solo play, a present companion and a character switch.'],
+    '0x4C68AA237855126A': ['对照同一角色干燥、入水和晾干时的记录。','Compare the same ped when dry, immersed and drying.'],
+    '0x1CCF9BB8A9653CFA': ['分别对照完好、开启、受损和缺失的车门。','Compare intact, open, damaged and missing doors.']
+};
+function home() {
+    document.title = 'VI Native Reference';
+    $('#intro').textContent = t('中英文游戏原生函数手册。按 / 搜索名称、用途或十六进制 Hash。已核验条目提供 C++ 和 Lua 示例。',
+        'A bilingual native reference. Press / to search by name, purpose or hexadecimal hash. Verified entries include C++ and Lua examples.');
+    $('#find').textContent = t('搜索 6,774 个函数','Search 6,774 natives');
+    $('#start').textContent = t('示例 · 获取实体坐标 →','Example · Entity coordinates →');
+    $('#progress').textContent = t('未命名函数研究','Unnamed native research');
+    $('#coverage').textContent = t('1,924 个有分类的未命名函数中，722 个有推测用途。以下三个分类新增游戏实测 0 条。选择分类查看推测列表。',
+        '722 of 1,924 categorized unnamed natives have hypotheses. No new game tests in these three groups. Select a group to browse.');
+    $('#cards').replaceChildren();
+    for (const ns of focusGroups) {
+        const rows = unnamed.filter(r => r.ns === ns);
+        const matches = rows.filter(r => hypotheses[r.id]);
+        const button = document.createElement('button');
+        button.innerHTML = '<strong>'+ns+' ↗</strong><progress max="'+rows.length+'" value="'+matches.length+'"></progress>'+
+            t('有推测 ','Hypotheses ')+matches.length+' / '+rows.length;
+        button.onclick = () => {
+            filter.value = 'guess';
+            search.value = ns+'::';
+            const first = matches.find(r => checks[r.id]);
+            location.hash = first.id;
+            if (innerWidth <= 760) document.body.classList.add('open');
+        };
+        $('#cards').append(button);
+    }
+    $('#guide').textContent = t('如何判断可信度','Reading the evidence');
+    $('#legend').textContent = t('上游已核验 · 81 条。核验针对函数行为，部分参数含义仍不明确。\n待核验 · 1,956 条已有名称，尚未确认实际行为。\n未命名 · 4,737 条保留原始 Hash。推测来自新版 ViceHook 的代码与脚本分析，候选名称可能不适用于旧版 SDK。\n提交记录时请附版本、场景、对照和反例。请勿批量调用未知函数。',
+        'Upstream verified · 81. Some parameter meanings remain unknown.\nUnverified · 1,956 named entries without confirmed behavior.\nUnnamed · 4,737 original hashes. Hypotheses derive from newer ViceHook code and script analysis. Aliases may not work in the older SDK.\nInclude version, conditions, controls and counterexamples in reports. Avoid bulk calls to unknown functions.');
+}
+$('#find').onclick = () => {
+    if (innerWidth <= 760) document.body.classList.add('open');
+    search.focus();
+};
+function research(r) {
+    const h = hypotheses[r.id];
+    const block = $('#guess');
+    block.replaceChildren();
+    if (!h) return;
+    const link = document.createElement('a');
+    link.href = 'https://github.com/0x000NULL/vicehook/blob/c6df5f9a864b6bc178147325fc9d7fe557a087d8/data/native-names.json#L'+h.line;
+    link.textContent = t('代码及脚本依据 ↗','Code and script evidence ↗');
+    const title = document.createElement('strong');
+    title.textContent = t('推测用途','Hypothesis')+' · '+h.confidence;
+    const description = document.createElement('p');
+    description.textContent = h.alias+' — '+t(h.zh || h.en,h.en);
+    block.append(title,description,link);
+    if (checks[r.id]) {
+        const plan = document.createElement('p');
+        plan.textContent = t('待验证 · ','Proposed comparison · ')+t(...checks[r.id]);
+        block.append(plan);
+    }
+}
 function render() {
     const state = filter.value;
     filter.setAttribute('aria-label',t('核验状态','Verification status'));
@@ -108,6 +172,7 @@ function render() {
         new Option(t('已核验','Verified')+' · '+natives.length,'verified'),
         new Option(t('待核验','Unverified')+' · '+pending.length,'pending'),
         new Option(t('未命名','Unnamed')+' · '+unnamed.length,'unnamed'),
+        new Option(t('推测用途','Hypotheses')+' · '+Object.keys(hypotheses).length,'guess'),
         new Option(t('已有线索','With evidence')+' · '+Object.keys(notes).length,'leads'));
     filter.value = state;
     const r = selected();
@@ -115,19 +180,28 @@ function render() {
     document.documentElement.lang = en ? 'en' : 'zh-CN';
     $('#lang').textContent = t('English','简体中文');
     search.placeholder = t('搜索名称、Hash 或关键词','Search names, hashes, keywords');
+    const isHome = !location.hash || location.hash === '#home';
+    $('#home').hidden = !isHome;
+    $('article').hidden = isHome;
+    if (isHome) {
+        home();
+        list();
+        window.scrollTo(0,0);
+        return;
+    }
     $('#path').textContent = t('函数索引','Natives')+'   /   '+r.ns;
     $('#source').href = 'https://github.com/0x000NULL/vicehook/blob/v0.31.0/sdk/inc/natives.h#L'+r.line;
     $('#source').textContent = t('查看声明 ↗','SDK source ↗');
-    $('h1').textContent = r.name;
+    $('article h1').textContent = r.name;
     $('#hash').textContent = r.id+'  ⧉';
     $('#hash').title = t('复制 Hash','Copy hash');
     $('#status').classList.toggle('pending', !r.info);
     $('#status').textContent = label(r) + (r.confidence === 'unnamed' ? '' : ' · '+r.confidence);
     $('#status').classList.toggle('unknown', r.confidence === 'unnamed');
     $('#research').hidden = r.confidence !== 'unnamed';
+    research(r);
     const note = notes[r.id];
-    $('#note').textContent = note ? t(note[1],note[2]) : t('暂无行为证据。请勿盲调未知函数。',
-        'No behavior evidence yet. Avoid calling unknown functions blindly.');
+    $('#note').textContent = note ? t(note[1],note[2]) : t('游戏实测 · 暂无可复核记录。','In-game results · No reproducible record yet.');
     $('#ref').hidden = !note;
     if (note) {
         $('#ref').textContent = t('上游观察记录 ↗','Upstream evidence ↗');
@@ -195,5 +269,12 @@ window.onkeydown = e => {
     if (innerWidth <= 760) document.body.classList.add('open');
     search.focus();
 };
-window.onhashchange = render;
+window.onhashchange = () => {
+    if (location.hash === '#home' || !location.hash) {
+        search.value = '';
+        filter.value = '';
+        document.body.classList.remove('open');
+    }
+    render();
+};
 render();

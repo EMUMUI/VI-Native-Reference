@@ -48,3 +48,15 @@ for r in unknown:
     line = lines[r['line'] - 1]
     assert r['signature'] in line and '(' + r['id'] + 'ull' in line
 print('4737 unnamed declarations checked, 6774 unique hashes')
+
+raw = Path(__file__).with_name('hypotheses.js').read_text(encoding='utf8')
+claims = json.loads(raw.removeprefix('const hypotheses = ').strip().removesuffix(';'))
+classified = {r['id']: r['ns'] for r in unknown if r['ns'] != '_UNNAMED'}
+assert len(classified) == 1924 and len(claims) == 722
+for key, claim in claims.items():
+    assert key in classified and claim['confidence'].startswith('inferred-')
+    assert claim['alias'] and claim['en'] and claim['line'] > 0
+for group, count in [('PLAYER', 109), ('PED', 156), ('VEHICLE', 78)]:
+    subset = [v for key, v in claims.items() if classified[key] == group]
+    assert len(subset) == count and all(v['zh'] for v in subset)
+print('722 hypotheses, 343 bilingual priority entries')
